@@ -1,4 +1,4 @@
-# doubao-bridge · 豆包桌面客户端命令行桥
+# 豆包桌面控制桥：让 ChatGPT/Codex、DSH 等本地程序调用已登录的豆包客户端（Windows CLI）
 
 > 让 **Codex / ChatGPT 侧的本地代理、DSH 或其他本机程序**把任务交给已经登录的**豆包桌面客户端**，把豆包回复作为纯文本返回。无需火山方舟 API Key，不修改豆包程序文件；它是 Windows UI Automation + 剪贴板输入/文本稳定检测的外部自动化桥。
 
@@ -37,12 +37,12 @@ powershell.exe -NoLogo -NoProfile -STA -ExecutionPolicy Bypass -File ".\doubao-a
 - 开发时在豆包普通「对话」页验证了算术往返；若客户端停在「豆包工作」首页，请先切回顶部「对话」。不要在豆包工作模式运行这个桥；工作连接器是另一类工具。
 - 一次只运行一个调用。发送时豆包会短暂到前台；别在用户正使用豆包时并发调用。仅使用本人账号本来可用的额度，不创建 API Key、不自动绕过付费或风控；界面显示消耗由客户端决定。提醒：把内容交给第三方/AI客户端前自行判断隐私与条款。
 - `-StableMs` 是文本稳定性启发式，不保证所有长回复都及时/完整提取；Timeout、草稿冲突、窗口变化会报错而非重发猜测。没有针对每版客户端、多显示器 DPI、所有语言或富媒体回答的穷尽测试。自动化日志只写事件/长度，不写正文；本项目不携带日志与用户数据。
-- `GamepadPttBridge.psm1` 从同作者的开源项目 [gamepad-desktop-ptt](https://github.com/sena-no2/gamepad-desktop-ptt) 内置一份以便本仓库独立运行；该模块同时服务手柄语音桥。不同授权许可为 MIT。
+- `GamepadPttBridge.psm1` 从同作者的开源项目 [doubao-chatgpt-gamepad-voice](https://github.com/sena-no2/doubao-chatgpt-gamepad-voice) 内置一份以便本仓库独立运行；该模块同时服务手柄语音桥。不同授权许可为 MIT。
 
 ## 与“手柄语音”“DSH/LLM 互操作”的关系
 
 - 本仓库是**程序化文本委派**：本地代理可一次提问取回答案；不需要麦克风。
-- [gamepad-desktop-ptt](https://github.com/sena-no2/gamepad-desktop-ptt) 是**实体手柄按住说话**给豆包/ChatGPT：用 Win+H 语音输入，不是让 GPT 自动调用豆包。
+- [doubao-chatgpt-gamepad-voice](https://github.com/sena-no2/doubao-chatgpt-gamepad-voice) 是**实体手柄按住说话**给豆包/ChatGPT：用 Win+H 语音输入，不是让 GPT 自动调用豆包。
 - DSH/ChatGPT 桌面原生 computer-use 可操作 GUI；本项目是明确可审计、可取回 stdout 的窄工具，不宣称能替代完整 computer-use，也不包含“DSH 控制 GPT”的源码（那属于通用桌面工具能力，不是本仓库写的代码）。
 
 ## 自测与排障
